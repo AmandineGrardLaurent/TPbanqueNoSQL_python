@@ -1,0 +1,58 @@
+@startuml
+skinparam linestyle orthopedic
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam class {
+    BackgroundColor white
+    ArrowColor #264653
+    BorderColor #2A9D8F
+}
+
+class Client {
+    - id: Long
+    - nom: String
+    - prenom: String
+    - email: String
+    - motDePasse: String
+    --
+'    + ajouterCompte(compte: CompteBancaire): void
+}
+
+class CompteBancaire {
+    - id: Long
+    - numeroCompte: String
+    - solde: Double
+    - dateCreation: Date
+    --
+'    + crediter(montant: Double): void
+'    + debiter(montant: Double): void
+}
+
+abstract class Operation {
+    - id: Long
+    - montant: Double
+    - dateOperation: Date
+    - libelle: String
+}
+
+class Depot {
+}
+
+class Retrait {
+}
+
+class Virement {
+    - CompteDestinaire: Long
+}
+
+' Relations entre les entités
+Client "1" -- "1..*" CompteBancaire : possède
+CompteBancaire "1" <-- "0..*" Operation : concerne
+
+' Héritage des opérations
+Operation <|-- Depot
+Operation <|-- Retrait
+Operation <|-- Virement
+
+
+@enduml
