@@ -16,14 +16,14 @@ class BanqueService:
 
     # RECHERCHES
 
-    def recherche_client(self) -> Client:
+    def recherche_client(self):
         recherche = input("Mot-clé (Email ou Nom): ").strip()
         client = self.db_banque["clients"].find_one(
             {"$or": [{"email": recherche}, {"nom": recherche}]})
 
         return client
 
-    def recherche_compte(self) -> CompteBancaire:
+    def recherche_compte(self):
         recherche = input("Numéro de compte : ").strip()
         compte = self.db_banque["comptes"].find_one({"numero_compte": recherche})
 
@@ -157,7 +157,7 @@ class BanqueService:
         else:
             print("Compte inexistant.")
 
-    def virement_entre_2_comptes(self) -> None:
+    def virement_entre_2_comptes(self):
         compte_source_input = input("Numéro du compte source: ").strip()
         compte_source_db = self.db_banque["comptes"].find_one({"numero_compte": compte_source_input})
 
