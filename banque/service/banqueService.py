@@ -213,4 +213,4 @@ class BanqueService:
             {"$set": {"solde": compte_destinataire.solde}}
         )
 
-        print(f"Virement effectué.")
+        print("Virement effectué.")
