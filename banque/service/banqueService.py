@@ -4,6 +4,7 @@ from typing import TypeVar
 from pymongo.database import Database
 from models.client import Client
 from models.compteBancaire import CompteBancaire
+from models.depot import Depot
 from models.retrait import Retrait
 from models.virement import Virement
 
@@ -140,7 +141,7 @@ class BanqueService:
                 self.db_banque["comptes"].update_one({"_id": compte._id}, {"$set": {"solde": compte.solde}})
 
                 # Enregistrement de l'opération dans la collection operations de la bdd
-                nouvelle_operation = Retrait(
+                nouvelle_operation = Depot(
                     compte_id=compte._id,
                     montant=montant,
                     date_operation=datetime.now(),
